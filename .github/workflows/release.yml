@@ -1,0 +1,19 @@
+name: Publish the setup file
+on:
+  push:
+    branches: [setup-file]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Join the parts and check them
+        run: |
+          cat LaptopDiveSetup.part* > LaptopDiveSetup.exe
+          sha256sum -c sum.txt
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create v0.1 LaptopDiveSetup.exe --repo "$GITHUB_REPOSITORY" --target main --title "Laptop Dive 0.1" --notes-file notes.md
