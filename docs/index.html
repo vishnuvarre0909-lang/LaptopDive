@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Laptop Dive setup guide</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Say a task and your Windows laptop does it. Download Laptop Dive and set it up in four steps, with pictures to follow.">
+<meta property="og:title" content="Laptop Dive setup guide">
+<meta property="og:description" content="Say a task and your Windows laptop does it. Set it up in four steps, with pictures to follow.">
+<meta property="og:image" content="https://vishnuvarre0909-lang.github.io/LaptopDive/demo.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M8 114C8 54 50 18 100 18s92 36 92 96q-23-16-46 0-23-16-46 0-23-16-46 0-23-16-46 0Z' fill='%232563eb'/%3E%3Cpath d='M10 114 100 190 190 114M54 114l46 76 46-76' fill='none' stroke='%232563eb' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wdth,wght@75..125,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --navy:#081a45;--blue:#2563eb;
+  --sky1:light-dark(#153fba,#050d2b);--sky2:light-dark(#2f6bf0,#0a1c52);--sky3:light-dark(#78abff,#0f2769);--sky4:light-dark(#a3c9ff,#143181);--sky5:light-dark(#cbe1ff,#0f2769);--sky6:light-dark(#e9f3ff,#0a1c52);
+  --paper:light-dark(#fff,#071238);--ground:light-dark(#0c2f91,#030819);
+  --ink:light-dark(#081a45,#eef4ff);--link:light-dark(#1746c8,#a9c7ff);--card:light-dark(#fff,#14286a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:92px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 "Anek Telugu","Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;font-stretch:88%;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5vw,58px)}
+h2{font-size:clamp(31px,3.7vw,46px)}
+h3{font-size:22px;line-height:1.2}
+p{margin:0}
+a{color:var(--link)}
+.in{max-width:1180px;margin:auto}
+
+/* sky bands: each one is lighter than the last, and each edge is scalloped like the canopy */
+section,footer{position:relative;background:var(--b);color:var(--t,var(--ink));padding:clamp(56px,6vw,88px) max(5vw,18px) clamp(40px,5vw,68px)}
+section::before,footer::before{content:"";position:absolute;inset:-1px 0 auto;height:22px;background:linear-gradient(var(--up),var(--up)) 0 0/100% 4px no-repeat,radial-gradient(ellipse 50% 90% at 50% 2px,var(--up) 97%,transparent) 0 0/44px 22px repeat-x}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:13px 24px 7px;border-radius:26px;background:#fff;color:#1746c8;font-weight:700;font-size:18px;text-decoration:none;border:0}
+.btn svg{flex:none;margin-top:-6px}
+.btn.dark{background:var(--blue);color:#fff}
+.btn:hover{box-shadow:0 0 0 4px rgb(255 255 255/.35)}
+.btn.dark:hover{box-shadow:0 0 0 4px rgb(37 99 235/.3)}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+
+/* hero */
+.hero{--b:linear-gradient(var(--sky1),var(--sky2) 96%);--t:#fff;padding:0 max(5vw,18px);overflow:clip}
+.hero::before,.go::before,#new::before{display:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px;position:relative;z-index:3}
+.top a{color:#fff;font-weight:600;text-decoration:none;padding:10px 0}
+.top a:hover{text-decoration:underline}
+.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800!important}
+.brand svg{width:38px;height:38px}
+.hero .in{position:relative}
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;align-items:center;position:relative;z-index:2}
+.say{padding-block:24px 72px}
+.say>p{font-size:20px;max-width:31em;margin-top:18px}
+.acts{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:28px}
+.acts>a:not(.btn){color:#fff;font-weight:600;padding:12px 0;text-underline-offset:4px}
+.say>.small{font-size:16px;margin-top:20px}
+.dive{width:min(400px,88vw);height:610px;margin:auto;transform-origin:50% 0;animation:sway 7s ease-in-out infinite alternate}
+.dive>svg{display:block;width:100%;height:auto;overflow:visible}
+.dive .canopy{fill:var(--blue);transition:fill .35s}.dive .mid{fill:#5c92ff;transition:fill .35s}
+.dive.red .canopy{fill:#d92f4b}.dive.red .mid{fill:#f0647b}
+.dive.busy .canopy{fill:#e07a12}.dive.busy .mid{fill:#f7a94a}
+.dive.sent .canopy{fill:#14995a}.dive.sent .mid{fill:#4cc98a}
+.dive video{display:block;width:62%;height:auto;box-sizing:content-box;margin:-3px auto 0 calc(19% - 8px);border:8px solid var(--navy);border-radius:36px;background:var(--navy);aspect-ratio:540/1170}
+.bubble{position:absolute;right:0;bottom:34px;width:min(230px,46%);background:#fff;color:var(--navy);border-radius:22px 22px 4px 22px;padding:14px 18px;font-weight:600;line-height:1.3;z-index:3;box-shadow:0 14px 34px rgb(5 15 60/.3)}
+.bubble small{display:block;font-weight:400;font-size:14px;margin-top:6px}
+.cloud{position:absolute;fill:#fff;opacity:light-dark(1,1);z-index:1}
+@keyframes sway{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
+
+/* step bar */
+.go{position:sticky;top:0;z-index:20;padding:8px max(3vw,8px) 8px;--b:var(--card);box-shadow:0 6px 20px rgb(5 20 80/.18)}
+.go ol{list-style:none;margin:auto;padding:0;max-width:760px;display:grid;grid-template-columns:repeat(5,1fr)}
+.go a{display:grid;justify-items:center;gap:2px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;line-height:1.2;padding:2px}
+.go b{position:relative;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:2px solid currentColor;font-size:16px;line-height:1;padding-top:4px}
+.go li{position:relative}
+.go li+li::before{content:"";position:absolute;top:18px;right:calc(50% + 22px);width:calc(100% - 44px);border-top:2px dotted currentColor;opacity:.5}
+.go [aria-current] b{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 0 0 4px rgb(37 99 235/.25)}
+.go .ok b{background:var(--navy);border-color:#fff;color:#fff}
+
+/* steps */
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:start;margin-bottom:34px}
+.head h2+p{font-size:19px;margin-top:14px;max-width:34em}
+.n{font-weight:700;font-size:19px;margin-bottom:6px}
+.voice{margin:18px 0 0;font-size:17px;max-width:36em}
+.voice small{display:block;font-size:14px;margin-top:2px}
+.note{background:var(--card);color:var(--ink);border-radius:22px;padding:18px 22px;max-width:40em}
+.note p+p{margin-top:10px}
+.head .btn{margin-top:20px}
+.shots{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 22px}
+.shots li{counter-increment:s}
+.shot{position:relative;display:block;width:100%;padding:0;border:7px solid var(--navy);border-radius:28px;background:var(--navy);overflow:hidden;cursor:zoom-in;box-shadow:0 16px 34px rgb(5 20 80/.22)}
+.shot img{display:block;width:100%;height:auto}
+.shot i{position:absolute;border:3px solid #fff;border-radius:14px;box-shadow:0 0 0 4px #1746c8,inset 0 0 0 2px #1746c8,0 6px 18px rgb(10 40 160/.5)}
+.shots p{position:relative;padding:14px 4px 0 44px;line-height:1.4}
+.shots p::before{content:counter(s);position:absolute;left:2px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px;line-height:1;padding-top:4px}
+.shots b{font-weight:700}
+.move{display:none}
+.done{display:inline-flex;align-items:center;gap:12px;margin-top:34px;min-height:52px;padding:11px 22px 5px 16px;border-radius:26px;background:var(--navy);color:#fff;font-weight:700;font-size:18px;cursor:pointer}
+.done input{appearance:none;position:relative;top:-3px;width:28px;height:28px;margin:0;border:2px solid #fff;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.done input:checked{background:#fff}
+.done input:checked::after{content:"";width:8px;height:13px;border:solid var(--navy);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+#new{--b:var(--sky2);--t:#fff;padding-top:clamp(28px,4vw,56px)}
+#new .in{margin-top:0;margin-inline:auto}
+#new ul{margin-top:0}
+#new li:first-child{border-top:0;padding-top:4px}
+#new .note{margin-top:16px}
+.fast{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:18px clamp(20px,3vw,44px);margin:28px 0 0}
+.fast div{display:grid}
+.fast dd{margin:0;font-weight:800;font-stretch:88%;font-size:clamp(38px,4.6vw,56px);line-height:1;font-variant-numeric:tabular-nums}
+.fast dt{font-size:16px;font-weight:600;line-height:1.25}
+.fine{font-size:15px;margin-top:16px;max-width:34em}
+#step-1{--b:var(--sky2);--up:var(--sky2);--t:#fff}
+#step-2{--b:var(--sky3);--up:var(--sky2)}
+#step-3{--b:var(--sky4);--up:var(--sky3)}
+#step-4{--b:var(--sky5);--up:var(--sky4)}
+#step-5{--b:var(--sky6);--up:var(--sky5)}
+#use{--b:var(--paper);--up:var(--sky6)}
+#safe{--b:var(--sky2);--up:var(--paper);--t:#fff}
+#help{--b:var(--paper);--up:var(--sky2)}
+footer{--b:var(--ground);--up:var(--paper);--t:#fff}
+
+.plain{margin:18px 0 0;padding:0;list-style:none;counter-reset:p}
+.plain li{counter-increment:p;position:relative;padding:8px 0 8px 44px}
+.plain li::before{content:counter(p);position:absolute;left:0;top:6px;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px;line-height:1;padding-top:4px}
+#step-5 .shots li{max-width:290px}
+.vals{display:grid;gap:14px}
+.val{background:var(--card);border-radius:22px;padding:16px 18px 16px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;box-shadow:0 8px 24px rgb(5 20 80/.12)}
+.val span{font-size:16px}
+.val code{font:600 18px/1.3 ui-monospace,"Cascadia Mono",Consolas,monospace;overflow-wrap:anywhere;grid-column:1}
+.val button{grid-column:2;grid-row:1/3;min-width:96px;min-height:48px;border:0;border-radius:24px;background:var(--blue);color:#fff;font-family:inherit;font-weight:700;font-size:17px;line-height:1;padding:5px 18px 0;cursor:pointer}
+
+/* using it */
+.ways{--cord:light-dark(#081a45,#fff);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:34px}
+.ways svg{width:112px;height:112px;display:block;margin-bottom:12px}
+.ways p{margin-top:6px}
+.pair{display:flex;gap:14px}
+.try{margin-top:44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:16px 30px;align-items:start}
+.try ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.try li{background:var(--blue);color:#fff;font-weight:600;border-radius:20px 20px 20px 4px;padding:11px 18px}
+
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 56px;margin-top:30px}
+.two ul{margin:12px 0 0;padding:0;list-style:none}
+.two li{padding:12px 0;border-top:1px solid rgb(255 255 255/.4)}
+
+details{border-top:2px solid light-dark(#c9dcfb,#24408f);}
+details:last-of-type{border-bottom:2px solid light-dark(#c9dcfb,#24408f)}
+summary{cursor:pointer;font-weight:700;font-size:20px;line-height:1.3;padding:16px 40px 16px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:22px;width:11px;height:11px;border:solid var(--link);border-width:0 3px 3px 0;transform:rotate(45deg)}
+details[open] summary::after{transform:translateY(5px) rotate(225deg)}
+details p{padding:0 40px 18px 0;max-width:44em}
+#help .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:26px 48px;align-items:start}
+
+footer{overflow:clip}
+footer .in{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end}
+footer a{color:#fff}
+footer .btn{color:#1746c8;margin-top:22px}
+footer ul{list-style:none;margin:0;padding:0;line-height:1.3}
+footer li a{display:inline-block;padding:10px 0;font-weight:600;font-size:18px}
+footer small{display:block;margin-top:26px;font-size:15px;max-width:44em}
+
+dialog{border:0;padding:0;background:none;color:#fff;max-width:min(94vw,520px);max-height:94vh;overflow:auto}
+dialog::backdrop{background:rgb(4 12 40/.88)}
+dialog .shot{cursor:zoom-out;width:min(94vw,56vh);margin:auto;box-shadow:none}
+dialog p{padding:14px 6px;text-align:center;font-size:18px}
+
+@media(min-width:901px){
+  .mix{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 22px}
+  .mix .head{grid-column:span 2;display:block;margin:0;padding-right:28px}
+  .mix .head .note{margin-top:22px}
+  .mix .shots{display:contents}
+  .mix .done{grid-column:1/-1;justify-self:start;margin-top:0}
+}
+@media(max-width:900px){
+  .shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(5vw,18px));padding:4px max(5vw,18px) 14px;scroll-padding-inline:max(5vw,18px);scrollbar-width:none}
+  .shots::-webkit-scrollbar{display:none}
+  .shots li{flex:0 0 min(74vw,290px);scroll-snap-align:start}
+  .move{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-size:15px}
+  .move button{min-height:46px;padding:10px 20px 5px;border-radius:23px;border:2px solid currentColor;background:none;color:inherit;font-family:inherit;font-weight:700;font-size:16px;line-height:1;cursor:pointer}
+  .move button:disabled{opacity:.35;cursor:default}
+  .head,.two,.try,#help .in{grid-template-columns:minmax(0,1fr)}
+  .mix .head{display:block}
+  .mix .head .note{margin-top:22px}
+}
+@media(max-width:760px){
+  .split,.ways,footer .in{grid-template-columns:minmax(0,1fr)}
+  .say{padding-block:10px 6px}
+  .say>p{font-size:18px}
+  .dive{height:560px;width:min(330px,84vw)}
+  .bubble{left:0;right:0;bottom:16px;width:auto;font-size:16px;padding:12px 18px}
+  .bubble small{margin-top:2px}
+  .top a:not(.brand){font-size:16px}
+  .val code{font-size:16px}
+  .c1,.c3{display:none}
+  .c2{top:auto!important;bottom:300px;right:-22%!important}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dive{animation:none}}
+
+/* laptop version */
+.brand{white-space:nowrap}.top a:not(.brand){text-align:right}
+.hero .split{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:36px}
+.dive{width:min(620px,100%);height:auto;padding-bottom:86px}
+.dive>svg{width:min(330px,62%);margin:auto}
+.lap{position:relative;margin-top:-4px}
+.lap video{width:92%;margin:0 auto;border:10px solid #101c45;border-bottom-width:16px;border-radius:18px 18px 4px 4px;box-shadow:0 0 0 3px #a9c1f5,0 26px 50px rgb(3 12 50/.45);height:auto;aspect-ratio:16/9;box-sizing:border-box;display:block}
+.lap::after{content:"";display:block;height:20px;border-radius:4px 4px 16px 16px;background:linear-gradient(#dfe9ff,#9fb9f0 60%,#6d8cd6)}
+.lap::before{content:"";position:absolute;bottom:13px;left:50%;width:18%;height:7px;margin-left:-9%;border-radius:0 0 8px 8px;background:#7f9be0;z-index:1}
+.bubble{bottom:0;right:4%;width:min(330px,64%)}
+.phoneonly{display:none}
+button.btn{font-family:inherit;cursor:pointer}
+.go ol{grid-template-columns:repeat(4,1fr)}
+#can{--b:var(--sky2);--t:#fff;padding-top:clamp(28px,4vw,56px)}
+#can::before{display:none}
+.clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+.clips figure{margin:0}
+.clips video{display:block;width:100%;height:auto;box-sizing:border-box;aspect-ratio:16/9;border:6px solid var(--navy);border-radius:16px;background:var(--navy)}
+.clips figcaption{font-weight:600;padding:12px 4px 0;font-size:18px}
+#can .two h3{margin-bottom:2px}
+#step-1{--b:var(--sky3);--up:var(--sky2);--t:var(--ink)}
+#step-2{--b:var(--sky4);--up:var(--sky3)}
+#step-3{--b:var(--sky5);--up:var(--sky4)}
+#step-4{--b:var(--sky6);--up:var(--sky5)}
+#use{--b:var(--paper);--up:var(--sky6)}
+#files{--b:var(--sky6);--up:var(--paper)}
+#safe{--up:var(--sky6)}
+.shots{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 26px}
+.shot{border-width:6px;border-radius:18px}
+.shot .fit{display:grid;place-items:center;aspect-ratio:3/2;background:#e6effc}
+.shot img{width:100%}
+.fit>span{position:relative;display:block}
+.shot .fit img{width:100%;height:auto;display:block}
+.pairup{display:flex!important;gap:6%;align-items:flex-start;width:64%}
+.pairup>img{flex:0 0 44%;width:44%!important}
+.pairup>span{flex:1;position:relative;display:block}
+#step-4 .fit{aspect-ratio:2.5;background:#f3f8ff}
+#step-2 .shots{grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 22px}
+#step-2 .warn{font-size:13px;padding:8% 8% 7%}#step-2 .warn b{font-size:16px}
+.warn{width:88%;background:#fff;color:#081a45;border-radius:8px;padding:7% 7% 6%;text-align:left;box-shadow:0 10px 26px rgb(5 20 80/.22);font:400 15px/1.35 "Segoe UI",system-ui,sans-serif;position:relative}
+.warn b{display:block;font-size:19px;line-height:1.2}
+.warn u{position:relative;display:inline-block;margin-top:14px;text-underline-offset:3px}
+.warn s{display:block;height:8px;border-radius:4px;background:#d9e3f5;margin-top:10px;width:92%}
+.warn s+s{width:64%}
+.warn em{position:relative;display:block;width:max-content;margin:16px 0 0 auto;font-style:normal;font-weight:600;border:1px solid #9db2d8;border-radius:5px;padding:6px 14px}
+.warn i{inset:-7px -9px;border-radius:10px}
+.card3{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}
+.cols{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.cols li{text-align:center;line-height:1.3}
+.cols img{width:min(104px,70%);height:auto;display:block;margin:0 auto 10px}
+.cols b{display:block}
+kbd{font:600 .86em/1 ui-monospace,"Cascadia Mono",Consolas,monospace;border:1.5px solid currentColor;border-radius:7px;padding:3px 8px 2px;white-space:nowrap}
+.ways{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.ways img{height:96px;width:auto;display:block;margin-bottom:12px}
+.filebox{display:grid;gap:18px;margin-top:28px}
+.file{background:var(--card);border-radius:24px;padding:24px 26px;display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:6px 22px;align-items:center;box-shadow:0 8px 24px rgb(5 20 80/.12)}
+.file img,.file svg.big{width:72px;height:72px}
+.file h3{overflow-wrap:anywhere}
+.sum{grid-column:2/-1;font-size:15px;margin-top:8px}
+.sum code{display:block;font:500 14px/1.45 ui-monospace,"Cascadia Mono",Consolas,monospace;overflow-wrap:anywhere;margin-top:4px}
+.sum button{margin-top:8px;min-height:44px;padding:9px 18px 5px;border-radius:22px;border:2px solid currentColor;background:none;color:inherit;font:700 16px/1 inherit;font-family:inherit;cursor:pointer}
+@media(max-width:1000px){.cols{grid-template-columns:repeat(3,minmax(0,1fr))}.ways{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.shots{display:flex}.shots li{flex:0 0 min(82vw,420px)}.clips{grid-template-columns:minmax(0,1fr);max-width:520px}.hero .split{grid-template-columns:minmax(0,1fr)}.say{padding-block:14px 0}.dive{padding-bottom:104px}}
+@media(max-width:760px){.dive{width:100%;height:auto}.bubble{left:4%;right:4%;width:auto;bottom:22px}.c2{bottom:360px}.phoneonly{display:block}.phoneonly .btn{margin-top:12px}.file{grid-template-columns:56px minmax(0,1fr)}.file img,.file svg.big{width:56px;height:56px}.file>.btn{grid-column:1/-1;justify-content:center}.sum{grid-column:1/-1}.ways{gap:22px 18px}.ways img{height:78px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="chute" viewBox="0 0 200 200">
+    <path d="M8 104 100 180 192 104M54 104l46 76 46-76M100 104v76" fill="none" stroke="var(--cord,#081a45)" stroke-width="3.500"/>
+    <path d="M8 104C8 44 50 8 100 8s92 36 92 96q-23-16-46 0-23-16-46 0-23-16-46 0-23-16-46 0Z" fill="var(--top,#2563eb)" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M54 104C54 60 72 22 100 11c28 11 46 49 46 93q-23-16-46 0-23-16-46 0Z" fill="var(--mid,#5c92ff)"/>
+    <circle cx="77" cy="60" r="15" fill="#fff"/><circle cx="123" cy="60" r="15" fill="#fff"/><circle cx="80" cy="63" r="6.500" fill="#081a45"/><circle cx="120" cy="63" r="6.500" fill="#081a45"/>
+    <path d="M100 197c-11-9-14-17-9-23q9-6 18 0c5 6 2 14-9 23Z" fill="#c8193c" stroke="#081a45" stroke-width="3"/>
+  </symbol>
+  <symbol id="cloud" viewBox="0 0 240 90"><path d="M30 90a30 30 0 0 1 2-60 44 44 0 0 1 80-10 34 34 0 0 1 56 18 27 27 0 0 1 42 22 16 16 0 0 1 0 30Z"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+
+<section class="hero">
+  <div class="in">
+    <header class="top">
+      <a class="brand" href="#top" id="top" style="--cord:#fff"><svg aria-hidden="true"><use href="#chute"/></svg>Laptop Dive</a>
+      <a href="#help">Something not working?</a>
+    </header>
+    <svg class="cloud c1" style="left:-9%;bottom:30px;width:270px;height:101px;opacity:.16" aria-hidden="true"><use href="#cloud"/></svg>
+    <svg class="cloud c2" style="right:-6%;top:120px;width:200px;height:75px;opacity:.22" aria-hidden="true"><use href="#cloud"/></svg>
+    <svg class="cloud c3" style="left:40%;top:40px;width:130px;height:49px;opacity:.14" aria-hidden="true"><use href="#cloud"/></svg>
+    <div class="split">
+      <div class="say">
+        <h1>Set up Laptop Dive on your laptop</h1>
+        <p>You say what you want, and your laptop does it. It opens apps, searches, scrolls and even writes a reply. The setup takes four steps.</p>
+        <div class="phoneonly">
+          <p class="small" style="margin-top:18px"><b>Reading this on your phone?</b> Laptop Dive installs on a laptop, so send this page there first.</p>
+          <button class="btn" type="button" id="send">Send this page to my laptop</button>
+        </div>
+        <div class="acts">
+          <a class="btn" href="https://github.com/vishnuvarre0909-lang/LaptopDive/releases/download/v0.1/LaptopDiveSetup.exe" download><svg width="24" height="24" aria-hidden="true"><use href="#down"/></svg>Download the setup file</a>
+          <a href="#step-1">Start with step 1</a>
+        </div>
+        <p class="small">For 64-bit Windows 11 laptops. One file, about 110 MB. It hasn’t been tested on Windows 10.</p>
+      </div>
+      <div style="position:relative">
+        <div class="dive red" id="dive">
+          <svg viewBox="0 0 400 300" aria-hidden="true">
+            <path d="M16 208 176 300M108 208l78 92M200 208v92M292 208l-78 92M384 208l-160 92" fill="none" stroke="#fff" stroke-width="3.500"/>
+            <path class="canopy" d="M16 208C16 88 100 16 200 16s184 72 184 192q-46-32-92 0-46-32-92 0-46-32-92 0-46-32-92 0Z" stroke="#fff" stroke-width="11" stroke-linejoin="round"/>
+            <path class="mid" d="M108 208C108 120 144 44 200 22c56 22 92 98 92 186q-46-32-92 0-46-32-92 0Z"/>
+            <circle cx="154" cy="120" r="30" fill="#fff"/><circle cx="246" cy="120" r="30" fill="#fff"/><circle cx="160" cy="127" r="13" fill="#081a45"/><circle cx="240" cy="127" r="13" fill="#081a45"/>
+          </svg>
+          <div class="lap"><video id="demo" src="demo.mp4" poster="demo.jpg" muted loop playsinline preload="metadata" width="1280" height="720" aria-label="Laptop Dive writes a reply in WhatsApp, asks before sending, then sends it"></video></div>
+        </div>
+        <p class="bubble">“Hey Dive, reply something to that message”<small>Filmed on my laptop, with the waits cut</small></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="can">
+  <div class="in">
+    <h2>What you can say</h2>
+    <div class="clips">
+      <figure><video src="yt.mp4" poster="yt.jpg" muted loop playsinline preload="none" width="800" height="450" aria-label="YouTube opens with results for Ramayanam"></video><figcaption>“Open YouTube and search for Ramayanam”</figcaption></figure>
+      <figure><video src="amz.mp4" poster="amz.jpg" muted loop playsinline preload="none" width="800" height="450" aria-label="Amazon opens with watches"></video><figcaption>“Open Amazon and search for watches”</figcaption></figure>
+      <figure><video src="bt.mp4" poster="bt.jpg" muted loop playsinline preload="none" width="800" height="450" aria-label="The Bluetooth switch turns on in Windows settings"></video><figcaption>“Turn on Bluetooth”</figcaption></figure>
+    </div>
+    <div class="two">
+      <div><h3>Works without an AI key</h3><p>In English, by voice or typing.</p>
+        <ul><li>Open or close apps, folders and websites</li><li>Search the web, or play songs on YouTube</li><li>Volume, brightness, screenshots, battery</li><li>Timers, alarms, notes and quick sums</li><li>Send a WhatsApp message to someone</li></ul></div>
+      <div><h3>Needs a free AI key</h3><p>You add it in step 3.</p>
+        <ul><li>Telugu voice, or Telugu and English mixed</li><li>Replying to a message by itself</li><li>Scrolling reels for you</li><li>Changing things inside apps and settings</li><li>Summarising a page or writing a letter</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<nav class="go" aria-label="Setup steps" style="background:var(--card)">
+  <ol><li><a href="#step-1"><b>1</b>Download</a></li><li><a href="#step-2"><b>2</b>Install</a></li><li><a href="#step-3"><b>3</b>AI key</a></li><li><a href="#step-4"><b>4</b>Voice</a></li></ol>
+</nav>
+
+<main>
+<section id="step-1"><div class="in">
+  <div class="head">
+    <div><p class="n">Step 1</p><h2>Download the setup file</h2><p>Do this on the laptop. It is one file, and everything Laptop Dive needs is inside.</p>
+      <a class="btn dark" href="https://github.com/vishnuvarre0909-lang/LaptopDive/releases/download/v0.1/LaptopDiveSetup.exe" download><svg width="24" height="24" aria-hidden="true"><use href="#down"/></svg>Download LaptopDiveSetup.exe</a></div>
+    <div class="note"><p><b>Your browser says the file isn’t commonly downloaded?</b> That happens with new apps. Choose Keep in the downloads list.</p><p><b>Not enough space?</b> The setup needs about 330 MB free on your laptop.</p></div>
+  </div>
+  <label class="done"><input type="checkbox" id="lap-1"> I finished step 1</label>
+</div></section>
+
+<section id="step-2"><div class="in">
+  <div class="head">
+    <div><p class="n">Step 2</p><h2>Install it</h2><p>Open the file from your Downloads folder and follow the pictures.</p></div>
+    <div class="note"><p><b>Why does Windows warn you?</b> The app has no paid signing certificate, so Windows doesn’t know who made it. Small, new apps often get this warning. Continue only if you downloaded the file from this page.</p></div>
+  </div>
+  <ol class="shots" tabindex="0" aria-label="Step 2 pictures">
+<li><button class="shot" type="button" aria-label="Enlarge picture: Double-click LaptopDiveSetup.exe. If you see “Windows protected your PC”, click More info."><span class="fit"><span class="warn"><b>Windows protected your PC</b><s></s><s></s><u>More info<i></i></u></span></span></button><p><b>Double-click LaptopDiveSetup.exe. If you see “Windows protected your PC”, click More info.</b> This is a drawing. Your window can look a little different.</p></li>
+<li><button class="shot" type="button" aria-label="Enlarge picture: Click Run anyway."><span class="fit"><span class="warn"><b>Windows protected your PC</b><s></s><s></s><em>Run anyway<i></i></em></span></span></button><p><b>Click Run anyway.</b> The button appears only after More info.</p></li>
+<li><button class="shot" type="button" aria-label="Enlarge picture: Click Install."><span class="fit"><span style="width:88%"><img src="pics/inst1.png" width="416" height="231" loading="lazy" alt="Laptop Dive setup window with the Install button"><i style="left:70.5%;top:72%;width:23%;height:19.5%"></i></span></span></button><p><b>Click Install.</b> You don’t need a password or administrator rights.</p></li>
+<li><button class="shot" type="button" aria-label="Enlarge picture: When it says Done, click Open Laptop Dive."><span class="fit"><span style="width:88%"><img src="pics/inst3.png" width="416" height="231" loading="lazy" alt="Laptop Dive setup window: Done"><i style="left:54%;top:72%;width:41%;height:19.5%"></i></span></span></button><p><b>When it says Done, click Open Laptop Dive.</b> You’ll also find it on your desktop and in the Start menu.</p></li>
+</ol>
+<div class="move"><button type="button" data-go="-1">Previous</button><span>Swipe for the next picture</span><button type="button" data-go="1">Next</button></div>
+  <label class="done"><input type="checkbox" id="lap-2"> I finished step 2</label>
+</div></section>
+
+<section id="step-3"><div class="in">
+  <div class="head">
+    <div><p class="n">Step 3</p><h2>Add your free AI key</h2><p>You need it for Telugu voice and bigger tasks. For simple English commands you can skip this step.</p>
+      <ol class="plain"><li>Open Google AI Studio and sign in with your Google account.</li><li>Click <b>Create API key</b>.</li><li>Copy the key and go back to Laptop Dive.</li></ol>
+      <a class="btn dark" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Open aistudio.google.com/apikey</a></div>
+    <div class="note"><p><b>Your key is like a password.</b> Don’t send it to anyone or show it in a screen recording. If someone sees it, delete it in AI Studio and create a new one.</p><p>Laptop Dive locks the key with your Windows sign-in, and it stays on this laptop.</p></div>
+  </div>
+  <ol class="shots" tabindex="0" aria-label="Step 3 pictures">
+<li><button class="shot" type="button" aria-label="Enlarge picture: Right-click the blue parachute and choose Settings."><span class="fit"><span class="pairup"><img src="pics/chute_idle.png" width="480" height="480" loading="lazy" alt="The blue parachute"><span><img src="pics/menu.png" width="250" height="304" loading="lazy" alt="Menu: Speak, Type a task, Settings, Quit" style="width:100%;border-radius:8px;box-shadow:0 8px 20px rgb(5 20 80/.2)"><i style="left:3%;top:49%;width:94%;height:25%"></i></span></span></span></button><p><b>Right-click the blue parachute and choose Settings.</b> The parachute sits on the right side of your screen.</p></li>
+<li><button class="shot" type="button" aria-label="Enlarge picture: Paste your key into the Key box."><span class="fit"><span style="width:97%"><img src="pics/key1.jpg" width="1200" height="760" loading="lazy" alt="Settings, AI key part"><i style="left:19.92%;top:34.08%;width:76.67%;height:12.1%"></i></span></span></button><p><b>Paste your key into the Key box.</b> It shows as dots. Leave Server and the two Model boxes as they are.</p></li>
+<li><button class="shot" type="button" aria-label="Enlarge picture: Click Test the AI."><span class="fit"><span style="width:97%"><img src="pics/key2.jpg" width="1200" height="760" loading="lazy" alt="Settings with a key pasted in"><i style="left:3.42%;top:86.18%;width:18.0%;height:11.58%"></i></span></span></button><p><b>Click Test the AI.</b> Wait for “It works, and it’s saved.”</p></li>
+</ol>
+<div class="move"><button type="button" data-go="-1">Previous</button><span>Swipe for the next picture</span><button type="button" data-go="1">Next</button></div>
+  <label class="done"><input type="checkbox" id="lap-3"> I finished step 3</label>
+</div></section>
+
+<section id="step-4"><div class="in">
+  <div class="head">
+    <div><p class="n">Step 4</p><h2>Turn on “Dive”</h2><p>Stay in the same Settings window and scroll down to Voice.</p></div>
+    <div class="note"><p><b>Is it always recording?</b> It waits for the word “Dive” on your laptop only. Until you say it, nothing is saved or sent anywhere.</p></div>
+  </div>
+  <ol class="shots" tabindex="0" aria-label="Step 4 pictures">
+<li><button class="shot" type="button" aria-label="Enlarge picture: Tick Listen for “Dive” all the time."><span class="fit"><span style="width:100%"><img src="pics/voice.jpg" width="800" height="307" loading="lazy" alt="Settings, Voice part"><i style="left:1.75%;top:52.09%;width:94.75%;height:22.17%"></i></span></span></button><p><b>Tick Listen for “Dive” all the time.</b> Then you can start a task without touching the laptop. It is off until you tick it.</p></li>
+<li><button class="shot" type="button" aria-label="Enlarge picture: Check your language next to “I speak”."><span class="fit"><span style="width:100%"><img src="pics/voice.jpg" width="800" height="307" loading="lazy" alt="Settings, language list"><i style="left:16.12%;top:19.88%;width:83.0%;height:29.95%"></i></span></span></button><p><b>Check your language next to “I speak”.</b> English and Telugu is already chosen.</p></li>
+<li><button class="shot" type="button" aria-label="Enlarge picture: Click Save."><span class="fit"><span style="width:100%"><img src="pics/save.jpg" width="680" height="195" loading="lazy" alt="Settings, Save button"><i style="left:73.08%;top:37.98%;width:20.89%;height:45.12%"></i></span></span></button><p><b>Click Save.</b> You can also tick “Start Laptop Dive when I sign in to Windows” here.</p></li>
+</ol>
+<div class="move"><button type="button" data-go="-1">Previous</button><span>Swipe for the next picture</span><button type="button" data-go="1">Next</button></div>
+  <label class="done"><input type="checkbox" id="lap-4"> I finished step 4</label>
+</div></section>
+
+<section id="use"><div class="in">
+  <h2>Now give it a task</h2>
+  <div class="ways">
+    <div><img src="pics/chute_listen.png" width="480" height="480" loading="lazy" alt=""><h3>Say “Dive”</h3><p>The parachute turns red. Then say your task.</p></div>
+    <div><img src="pics/chute_idle.png" width="480" height="480" loading="lazy" alt=""><h3>Click the parachute</h3><p>Or press <kbd>Ctrl+Alt+V</kbd> and speak.</p></div>
+    <div><img src="pics/panel.png" width="1240" height="402" loading="lazy" alt="" style="max-width:100%;height:auto;margin-top:12px"><h3>Type it</h3><p>Press <kbd>Ctrl+Alt+D</kbd>, write the task and press Start.</p></div>
+    <div><img src="pics/chute_error.png" width="480" height="480" loading="lazy" alt=""><h3>Stop it</h3><p>Press <kbd>Esc</kbd>, or click the parachute.</p></div>
+  </div>
+  <h3 style="margin-top:46px">What the colours mean</h3>
+  <ul class="cols">
+    <li><img src="pics/chute_idle.png" width="480" height="480" loading="lazy" alt=""><b>Blue</b>Ready</li>
+    <li><img src="pics/chute_listen.png" width="480" height="480" loading="lazy" alt=""><b>Red</b>Listening</li>
+    <li><img src="pics/chute_act.png" width="480" height="480" loading="lazy" alt=""><b>Orange</b>Working</li>
+    <li><img src="pics/chute_done.png" width="480" height="480" loading="lazy" alt=""><b>Green</b>Done</li>
+    <li><img src="pics/chute_error.png" width="480" height="480" loading="lazy" alt=""><b>Grey</b>It didn’t work. A card says why.</li>
+  </ul>
+  <div class="try"><h3>Try these first</h3><ul><li>Open YouTube and search for Telugu songs</li><li>Volume 40</li><li>Take a screenshot</li><li>Set a timer for 5 minutes</li><li>How much battery is left?</li><li>Open Notepad and type what I say</li><li>Turn on dark mode (needs the AI key)</li></ul></div>
+  <div class="note" style="margin-top:34px;background:light-dark(#e9f3ff,#14286a)"><p><b>For WhatsApp messages,</b> link WhatsApp Web once. Open web.whatsapp.com on the laptop. On your phone, open WhatsApp, go to Linked devices and scan the code.</p></div>
+</div></section>
+
+<section id="files"><div class="in">
+  <h2>The setup file</h2>
+  <div class="filebox">
+    <div class="file"><img src="pics/chute_idle.png" width="480" height="480" loading="lazy" alt=""><div><h3>LaptopDiveSetup.exe</h3><p>Laptop Dive 0.1 for Windows laptops, 110 MB</p></div><a class="btn dark" href="https://github.com/vishnuvarre0909-lang/LaptopDive/releases/download/v0.1/LaptopDiveSetup.exe" download><svg width="24" height="24" aria-hidden="true"><use href="#down"/></svg>Download</a>
+      <div class="sum"><b>Want to check the file?</b> Its SHA-256 should be exactly this:<code id="sha">85ad57a0837e6f9cecfa64a767ddf87c7f3dff6829662d5a06349d31cd3c335a</code><button type="button" data-copy="sha">Copy</button></div></div>
+  </div>
+</div></section>
+
+<section id="safe"><div class="in">
+  <h2>What Laptop Dive sees, and what it won’t do</h2>
+  <div class="two">
+    <div><h3>Your screen and your data</h3><ul><li>During an AI task, your words and what is in the front window go to the AI you added. Sometimes that includes a picture of the window.</li><li>On Gemini’s free plan, Google can use what you send to improve its products. Close private chats and files before you start.</li><li>Your key and settings stay in your own Windows account.</li></ul></div>
+    <div><h3>Its limits</h3><ul><li>It asks you before it sends, deletes, buys, installs or shuts down anything.</li><li>It never types passwords. You do that part yourself.</li><li>It never types commands into a terminal.</li></ul><p style="margin-top:20px"><img src="pics/ask.png" width="800" height="322" loading="lazy" alt="Laptop Dive asks: Send this message? with Stop and Send buttons" style="width:min(400px,100%);height:auto"></p></div>
+  </div>
+</div></section>
+
+<section id="help"><div class="in">
+  <div><h2>If something doesn’t work</h2></div>
+  <div>
+    <details><summary>It doesn’t hear me</summary><p>In Windows, open Settings, Privacy &amp; security, Microphone. Turn on “Microphone access” and “Let desktop apps access your microphone”. Then click the parachute and try again.</p></details>
+    <details><summary>Nothing happens when I say “Dive”</summary><p>Check that Listen for “Dive” is ticked in <a href="#step-4">step 4</a> and that you clicked Save. Wait for the parachute to turn red before you say the task. You can always click the parachute instead.</p></details>
+    <details><summary>It doesn’t understand my Telugu</summary><p>Telugu needs the AI key from <a href="#step-3">step 3</a>. Without it, Laptop Dive understands English only.</p></details>
+    <details><summary>The AI test fails, or it says the key was refused</summary><p>Copy the whole key again, with no spaces, and check that Server ends in “v1beta/openai”. The free plan also has a daily limit, so if you ran many tasks, try again the next day.</p></details>
+    <details><summary>WhatsApp messages don’t send</summary><p>Link WhatsApp Web first. Then use the person’s name as it is saved in your contacts. Laptop Dive always asks you before it presses Send.</p></details>
+    <details><summary>The keyboard shortcuts do nothing</summary><p>Another app may be using the same keys. Click the small parachute near the clock instead.</p></details>
+    <details><summary>How do I update it?</summary><p>Right-click the parachute, choose Quit, then run the new setup file. Your key and settings stay.</p></details>
+    <details><summary>How do I remove it?</summary><p>Right-click the parachute and choose Quit. Press Windows + R, paste <b>%LOCALAPPDATA%\Programs</b> and delete the “Laptop Dive” folder. To delete your key and settings too, open <b>%USERPROFILE%</b> the same way and delete the “.laptopdive” folder. Then delete the desktop and Start menu shortcuts.</p></details>
+    <details><summary>Does it work on a Mac?</summary><p>No. Laptop Dive runs only on Windows laptops.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="in">
+  <div><h2>Still stuck? Comment on the reel</h2><a class="btn" href="https://www.instagram.com/vishnuu_versee/" target="_blank" rel="noopener">Follow @vishnuu_versee</a></div>
+  <ul><li><a href="https://github.com/vishnuvarre0909-lang/LaptopDive/releases/download/v0.1/LaptopDiveSetup.exe" download>Download Laptop Dive</a></li><li><a href="#step-1">Setup steps</a></li><li><a href="#top">Back to the top</a></li></ul>
+</div><div class="in"><small>Laptop Dive is made by Vishnu. Windows, WhatsApp, YouTube, Amazon, Gemini and other names belong to their owners, who aren’t connected with this app.</small></div></footer>
+<dialog id="zoom" aria-label="Enlarged picture"></dialog>
+<script>{
+  const $ = (q, el = document) => [...el.querySelectorAll(q)];
+  const store = { get(k) { try { return localStorage.getItem(k) } catch { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch {} } };
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const links = $('.go a'), ticks = $('.done input');
+  const paint = () => ticks.forEach((t, i) => { links[i].classList.toggle('ok', t.checked); links[i].firstElementChild.textContent = t.checked ? '✓' : i + 1; links[i].setAttribute('aria-label', `Step ${i + 1}: ${links[i].lastChild.textContent}${t.checked ? ', finished' : ''}`); });
+  ticks.forEach(t => { t.checked = store.get('laptopdive-' + t.id) === '1'; t.onchange = () => { store.set('laptopdive-' + t.id, t.checked ? '1' : '0'); paint(); }; }); paint();
+  const steps = [1, 2, 3, 4].map(n => document.getElementById('step-' + n));
+  const where = () => { const y = innerHeight * .4, now = steps.findIndex(s => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom > y; }); links.forEach((a, i) => i === now ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current')); };
+  addEventListener('scroll', where, { passive: true }); where();
+  $('.shots').forEach(row => {
+    const bar = row.nextElementSibling, [prev, next] = $('button', bar), label = $('span', bar)[0], items = [...row.children];
+    const at = () => { const x = row.scrollLeft + row.clientWidth * .3; let n = 0; items.forEach((li, i) => { if (li.offsetLeft - row.offsetLeft <= x) n = i; }); return row.scrollLeft + row.clientWidth >= row.scrollWidth - 8 ? items.length - 1 : n; };
+    const show = () => { const n = at(); prev.disabled = row.scrollLeft < 8; next.disabled = n === items.length - 1; label.textContent = `Picture ${n + 1} of ${items.length}`; };
+    const go = d => { const w = items[1].offsetLeft - items[0].offsetLeft; row.scrollTo({ left: (Math.round(row.scrollLeft / w) + d) * w, behavior: calm ? 'auto' : 'smooth' }); };
+    prev.onclick = () => go(-1); next.onclick = () => go(1);
+    row.onkeydown = e => { if (e.target === row && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); go(e.key === 'ArrowRight' ? 1 : -1); } };
+    row.addEventListener('scroll', show, { passive: true }); addEventListener('resize', show); show();
+  });
+  $('[data-copy]').forEach(b => b.onclick = async () => { const el = document.getElementById(b.dataset.copy); try { await navigator.clipboard.writeText(el.textContent); b.textContent = 'Copied'; } catch { const r = document.createRange(); r.selectNodeContents(el); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = 'Press Ctrl+C'; } setTimeout(() => b.textContent = 'Copy', 2200); });
+  const zoom = document.getElementById('zoom');
+  $('.shots .shot').forEach(s => s.onclick = () => { const big = s.cloneNode(true), text = document.createElement('p'); big.setAttribute('aria-label', 'Close picture'); $('img', big).forEach(i => i.loading = 'eager'); text.textContent = $('b', s.parentElement.querySelector('p'))[0].textContent; zoom.replaceChildren(big, text); zoom.showModal(); });
+  zoom.onclick = () => zoom.close();
+  // the big parachute changes colour with the one in the clip
+  const demo = document.getElementById('demo'), dive = document.getElementById('dive'), T = [[0, 'red'], [2.27, 'busy'], [4.93, 'sent']];
+  const tint = () => { const c = T.filter(q => demo.currentTime >= q[0]).pop()[1]; dive.classList.remove('red', 'busy', 'sent'); dive.classList.add(c); }; demo.ontimeupdate = tint;
+  const films = $('video'); if (calm) films.forEach(v => v.controls = true); else { const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .35 }); films.forEach(v => io.observe(v)); }
+  const send = document.getElementById('send'); send.onclick = async () => { const d = { title: 'Laptop Dive setup guide', url: location.href.split('#')[0] }; try { if (navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(d.url); send.textContent = 'Link copied'; setTimeout(() => send.textContent = 'Send this page to my laptop', 2400); } } catch {} };
+}</script>
+</body>
+</html>
