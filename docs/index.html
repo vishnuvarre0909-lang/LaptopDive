@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <title>Laptop Dive setup guide</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Say a task and your Windows laptop does it. Download Laptop Dive and set it up in four steps, with pictures to follow.">
+<meta name="description" content="Say a task and your Windows laptop does it. Download Laptop Dive and set it up in 3 simple steps.">
 <meta property="og:title" content="Laptop Dive setup guide">
-<meta property="og:description" content="Say a task and your Windows laptop does it. Set it up in four steps, with pictures to follow.">
+<meta property="og:description" content="Say a task and your Windows laptop does it. Set it up in 3 simple steps.">
 <meta property="og:image" content="https://vishnuvarre0909-lang.github.io/LaptopDive/demo.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M8 114C8 54 50 18 100 18s92 36 92 96q-23-16-46 0-23-16-46 0-23-16-46 0-23-16-46 0Z' fill='%232563eb'/%3E%3Cpath d='M10 114 100 190 190 114M54 114l46 76 46-76' fill='none' stroke='%232563eb' stroke-width='6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -259,6 +259,19 @@ kbd{font:600 .86em/1 ui-monospace,"Cascadia Mono",Consolas,monospace;border:1.5p
 .sum{grid-column:2/-1;font-size:15px;margin-top:8px}
 .sum code{display:block;font:500 14px/1.45 ui-monospace,"Cascadia Mono",Consolas,monospace;overflow-wrap:anywhere;margin-top:4px}
 .sum button{margin-top:8px;min-height:44px;padding:9px 18px 5px;border-radius:22px;border:2px solid currentColor;background:none;color:inherit;font:700 16px/1 inherit;font-family:inherit;cursor:pointer}
+.go ol{grid-template-columns:repeat(3,1fr);max-width:560px}
+.easy{margin-bottom:32px}.easy .btn{margin-top:18px}.easy h2+p,.easy .btn+p{font-size:19px;margin-top:16px;max-width:36em}
+#step-1{--b:var(--sky3);--up:var(--card)}
+#step-2{--b:var(--sky4);--up:var(--sky3)}
+#step-3{--b:var(--sky5);--up:var(--sky4)}
+#step-3 .fit{aspect-ratio:2.5;background:#f3f8ff}
+#step-2 .shots{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 26px}
+#step-3 .shots{grid-template-columns:repeat(2,minmax(0,1fr));max-width:860px}
+#use{--b:var(--paper);--up:var(--sky5)}
+#use .clips video{border-color:#101c45}
+#safe{--up:var(--paper)}
+.know{margin:20px 0 0;padding:0;list-style:none;font-size:19px;max-width:44em}.know li{padding:14px 0;border-top:1px solid rgb(255 255 255/.4)}
+.shots b{font-size:18px}
 @media(max-width:1000px){.cols{grid-template-columns:repeat(3,minmax(0,1fr))}.ways{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.shots{display:flex}.shots li{flex:0 0 min(82vw,420px)}.clips{grid-template-columns:minmax(0,1fr);max-width:520px}.hero .split{grid-template-columns:minmax(0,1fr)}.say{padding-block:14px 0}.dive{padding-bottom:104px}}
 @media(max-width:760px){.dive{width:100%;height:auto}.bubble{left:4%;right:4%;width:auto;bottom:22px}.c2{bottom:360px}.phoneonly{display:block}.phoneonly .btn{margin-top:12px}.file{grid-template-columns:56px minmax(0,1fr)}.file img,.file svg.big{width:56px;height:56px}.file>.btn{grid-column:1/-1;justify-content:center}.sum{grid-column:1/-1}.ways{gap:22px 18px}.ways img{height:78px}}
@@ -282,24 +295,20 @@ kbd{font:600 .86em/1 ui-monospace,"Cascadia Mono",Consolas,monospace;border:1.5p
   <div class="in">
     <header class="top">
       <a class="brand" href="#top" id="top" style="--cord:#fff"><svg aria-hidden="true"><use href="#chute"/></svg>Laptop Dive</a>
-      <a href="#help">Something not working?</a>
+      <a href="#help">Need help?</a>
     </header>
     <svg class="cloud c1" style="left:-9%;bottom:30px;width:270px;height:101px;opacity:.16" aria-hidden="true"><use href="#cloud"/></svg>
     <svg class="cloud c2" style="right:-6%;top:120px;width:200px;height:75px;opacity:.22" aria-hidden="true"><use href="#cloud"/></svg>
-    <svg class="cloud c3" style="left:40%;top:40px;width:130px;height:49px;opacity:.14" aria-hidden="true"><use href="#cloud"/></svg>
     <div class="split">
       <div class="say">
-        <h1>Set up Laptop Dive on your laptop</h1>
-        <p>You say what you want, and your laptop does it. It opens apps, searches, scrolls and even writes a reply. The setup takes four steps.</p>
+        <h1>Talk to your laptop. It does the work.</h1>
+        <p>Download Laptop Dive and set it up in 3 steps.</p>
         <div class="phoneonly">
-          <p class="small" style="margin-top:18px"><b>Reading this on your phone?</b> Laptop Dive installs on a laptop, so send this page there first.</p>
-          <button class="btn" type="button" id="send">Send this page to my laptop</button>
+          <p class="small" style="margin-top:18px"><b>On your phone now?</b> Send this page to your laptop first.</p>
+          <button class="btn" type="button" id="send">Send to my laptop</button>
         </div>
-        <div class="acts">
-          <a class="btn" href="https://github.com/vishnuvarre0909-lang/LaptopDive/releases/download/v0.1/LaptopDiveSetup.exe" download><svg width="24" height="24" aria-hidden="true"><use href="#down"/></svg>Download the setup file</a>
-          <a href="#step-1">Start with step 1</a>
-        </div>
-        <p class="small">For 64-bit Windows 11 laptops. One file, about 110 MB. It hasn’t been tested on Windows 10.</p>
+        <div class="acts"><a class="btn" href="https://github.com/vishnuvarre0909-lang/LaptopDive/releases/download/v0.1/LaptopDiveSetup.exe" download><svg width="24" height="24" aria-hidden="true"><use href="#down"/></svg>Download</a></div>
+        <p class="small">Free. For Windows 11 laptops. 110 MB.</p>
       </div>
       <div style="position:relative">
         <div class="dive red" id="dive">
@@ -311,144 +320,85 @@ kbd{font:600 .86em/1 ui-monospace,"Cascadia Mono",Consolas,monospace;border:1.5p
           </svg>
           <div class="lap"><video id="demo" src="demo.mp4" poster="demo.jpg" muted loop playsinline preload="metadata" width="1280" height="720" aria-label="Laptop Dive writes a reply in WhatsApp, asks before sending, then sends it"></video></div>
         </div>
-        <p class="bubble">“Hey Dive, reply something to that message”<small>Filmed on my laptop, with the waits cut</small></p>
+        <p class="bubble">“Hey Dive, reply something to that message”</p>
       </div>
     </div>
   </div>
 </section>
 
-<section id="can">
-  <div class="in">
-    <h2>What you can say</h2>
-    <div class="clips">
-      <figure><video src="yt.mp4" poster="yt.jpg" muted loop playsinline preload="none" width="800" height="450" aria-label="YouTube opens with results for Ramayanam"></video><figcaption>“Open YouTube and search for Ramayanam”</figcaption></figure>
-      <figure><video src="amz.mp4" poster="amz.jpg" muted loop playsinline preload="none" width="800" height="450" aria-label="Amazon opens with watches"></video><figcaption>“Open Amazon and search for watches”</figcaption></figure>
-      <figure><video src="bt.mp4" poster="bt.jpg" muted loop playsinline preload="none" width="800" height="450" aria-label="The Bluetooth switch turns on in Windows settings"></video><figcaption>“Turn on Bluetooth”</figcaption></figure>
-    </div>
-    <div class="two">
-      <div><h3>Works without an AI key</h3><p>In English, by voice or typing.</p>
-        <ul><li>Open or close apps, folders and websites</li><li>Search the web, or play songs on YouTube</li><li>Volume, brightness, screenshots, battery</li><li>Timers, alarms, notes and quick sums</li><li>Send a WhatsApp message to someone</li></ul></div>
-      <div><h3>Needs a free AI key</h3><p>You add it in step 3.</p>
-        <ul><li>Telugu voice, or Telugu and English mixed</li><li>Replying to a message by itself</li><li>Scrolling reels for you</li><li>Changing things inside apps and settings</li><li>Summarising a page or writing a letter</li></ul></div>
-    </div>
-  </div>
-</section>
-
 <nav class="go" aria-label="Setup steps" style="background:var(--card)">
-  <ol><li><a href="#step-1"><b>1</b>Download</a></li><li><a href="#step-2"><b>2</b>Install</a></li><li><a href="#step-3"><b>3</b>AI key</a></li><li><a href="#step-4"><b>4</b>Voice</a></li></ol>
+  <ol><li><a href="#step-1"><b>1</b>Install</a></li><li><a href="#step-2"><b>2</b>AI key</a></li><li><a href="#step-3"><b>3</b>Voice</a></li></ol>
 </nav>
 
 <main>
 <section id="step-1"><div class="in">
-  <div class="head">
-    <div><p class="n">Step 1</p><h2>Download the setup file</h2><p>Do this on the laptop. It is one file, and everything Laptop Dive needs is inside.</p>
-      <a class="btn dark" href="https://github.com/vishnuvarre0909-lang/LaptopDive/releases/download/v0.1/LaptopDiveSetup.exe" download><svg width="24" height="24" aria-hidden="true"><use href="#down"/></svg>Download LaptopDiveSetup.exe</a></div>
-    <div class="note"><p><b>Your browser says the file isn’t commonly downloaded?</b> That happens with new apps. Choose Keep in the downloads list.</p><p><b>Not enough space?</b> The setup needs about 330 MB free on your laptop.</p></div>
-  </div>
-  <label class="done"><input type="checkbox" id="lap-1"> I finished step 1</label>
+  <div class="easy"><p class="n">Step 1</p><h2>Download and install</h2>
+    <a class="btn dark" href="https://github.com/vishnuvarre0909-lang/LaptopDive/releases/download/v0.1/LaptopDiveSetup.exe" download><svg width="24" height="24" aria-hidden="true"><use href="#down"/></svg>Download</a>
+    <p>If your browser asks, choose Keep. Windows shows a warning because the app is new and not signed. Continue only if you got the file from this page.</p></div>
+  <ol class="shots" tabindex="0" aria-label="Step 1 pictures">
+<li><button class="shot" type="button" aria-label="Enlarge picture: Open the file. If Windows shows this, click More info."><span class="fit"><span class="warn"><b>Windows protected your PC</b><s></s><s></s><u>More info<i></i></u></span></span></button><p><b>Open the file. If Windows shows this, click More info.</b> This is a drawing. Yours can look a little different.</p></li>
+<li><button class="shot" type="button" aria-label="Enlarge picture: Click Run anyway."><span class="fit"><span class="warn"><b>Windows protected your PC</b><s></s><s></s><em>Run anyway<i></i></em></span></span></button><p><b>Click Run anyway.</b> </p></li>
+<li><button class="shot" type="button" aria-label="Enlarge picture: Click Install, then Open Laptop Dive."><span class="fit"><span style="width:88%"><img src="pics/inst1.png" width="416" height="231" loading="lazy" alt="Laptop Dive setup window with the Install button"><i style="left:70.5%;top:72%;width:23%;height:19.5%"></i></span></span></button><p><b>Click Install, then Open Laptop Dive.</b> </p></li>
+</ol>
+<div class="move"><button type="button" data-go="-1">Previous</button><span>Swipe for the next picture</span><button type="button" data-go="1">Next</button></div>
+  <label class="done"><input type="checkbox" id="s-1"> I finished step 1</label>
 </div></section>
 
 <section id="step-2"><div class="in">
-  <div class="head">
-    <div><p class="n">Step 2</p><h2>Install it</h2><p>Open the file from your Downloads folder and follow the pictures.</p></div>
-    <div class="note"><p><b>Why does Windows warn you?</b> The app has no paid signing certificate, so Windows doesn’t know who made it. Small, new apps often get this warning. Continue only if you downloaded the file from this page.</p></div>
-  </div>
+  <div class="easy"><p class="n">Step 2</p><h2>Add a free AI key</h2>
+    <a class="btn dark" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Get my free key</a>
+    <p>Sign in with Google, click <b>Create API key</b> and copy it. Never share your key with anyone.</p></div>
   <ol class="shots" tabindex="0" aria-label="Step 2 pictures">
-<li><button class="shot" type="button" aria-label="Enlarge picture: Double-click LaptopDiveSetup.exe. If you see “Windows protected your PC”, click More info."><span class="fit"><span class="warn"><b>Windows protected your PC</b><s></s><s></s><u>More info<i></i></u></span></span></button><p><b>Double-click LaptopDiveSetup.exe. If you see “Windows protected your PC”, click More info.</b> This is a drawing. Your window can look a little different.</p></li>
-<li><button class="shot" type="button" aria-label="Enlarge picture: Click Run anyway."><span class="fit"><span class="warn"><b>Windows protected your PC</b><s></s><s></s><em>Run anyway<i></i></em></span></span></button><p><b>Click Run anyway.</b> The button appears only after More info.</p></li>
-<li><button class="shot" type="button" aria-label="Enlarge picture: Click Install."><span class="fit"><span style="width:88%"><img src="pics/inst1.png" width="416" height="231" loading="lazy" alt="Laptop Dive setup window with the Install button"><i style="left:70.5%;top:72%;width:23%;height:19.5%"></i></span></span></button><p><b>Click Install.</b> You don’t need a password or administrator rights.</p></li>
-<li><button class="shot" type="button" aria-label="Enlarge picture: When it says Done, click Open Laptop Dive."><span class="fit"><span style="width:88%"><img src="pics/inst3.png" width="416" height="231" loading="lazy" alt="Laptop Dive setup window: Done"><i style="left:54%;top:72%;width:41%;height:19.5%"></i></span></span></button><p><b>When it says Done, click Open Laptop Dive.</b> You’ll also find it on your desktop and in the Start menu.</p></li>
+<li><button class="shot" type="button" aria-label="Enlarge picture: Right-click the blue parachute. Choose Settings."><span class="fit"><span class="pairup"><img src="pics/chute_idle.png" width="480" height="480" loading="lazy" alt="The blue parachute"><span><img src="pics/menu.png" width="250" height="304" loading="lazy" alt="Menu: Speak, Type a task, Settings, Quit" style="width:100%;border-radius:8px;box-shadow:0 8px 20px rgb(5 20 80/.2)"><i style="left:3%;top:49%;width:94%;height:25%"></i></span></span></span></button><p><b>Right-click the blue parachute. Choose Settings.</b> </p></li>
+<li><button class="shot" type="button" aria-label="Enlarge picture: Paste your key here."><span class="fit"><span style="width:97%"><img src="pics/key1.jpg" width="1200" height="760" loading="lazy" alt="Settings, AI key part"><i style="left:19.92%;top:34.08%;width:76.67%;height:12.1%"></i></span></span></button><p><b>Paste your key here.</b> </p></li>
+<li><button class="shot" type="button" aria-label="Enlarge picture: Click Test the AI."><span class="fit"><span style="width:97%"><img src="pics/key2.jpg" width="1200" height="760" loading="lazy" alt="Settings with a key pasted in"><i style="left:3.42%;top:86.18%;width:18.0%;height:11.58%"></i></span></span></button><p><b>Click Test the AI.</b> Wait for “It works”.</p></li>
 </ol>
 <div class="move"><button type="button" data-go="-1">Previous</button><span>Swipe for the next picture</span><button type="button" data-go="1">Next</button></div>
-  <label class="done"><input type="checkbox" id="lap-2"> I finished step 2</label>
+  <label class="done"><input type="checkbox" id="s-2"> I finished step 2</label>
 </div></section>
 
 <section id="step-3"><div class="in">
-  <div class="head">
-    <div><p class="n">Step 3</p><h2>Add your free AI key</h2><p>You need it for Telugu voice and bigger tasks. For simple English commands you can skip this step.</p>
-      <ol class="plain"><li>Open Google AI Studio and sign in with your Google account.</li><li>Click <b>Create API key</b>.</li><li>Copy the key and go back to Laptop Dive.</li></ol>
-      <a class="btn dark" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Open aistudio.google.com/apikey</a></div>
-    <div class="note"><p><b>Your key is like a password.</b> Don’t send it to anyone or show it in a screen recording. If someone sees it, delete it in AI Studio and create a new one.</p><p>Laptop Dive locks the key with your Windows sign-in, and it stays on this laptop.</p></div>
-  </div>
+  <div class="easy"><p class="n">Step 3</p><h2>Turn on voice</h2></div>
   <ol class="shots" tabindex="0" aria-label="Step 3 pictures">
-<li><button class="shot" type="button" aria-label="Enlarge picture: Right-click the blue parachute and choose Settings."><span class="fit"><span class="pairup"><img src="pics/chute_idle.png" width="480" height="480" loading="lazy" alt="The blue parachute"><span><img src="pics/menu.png" width="250" height="304" loading="lazy" alt="Menu: Speak, Type a task, Settings, Quit" style="width:100%;border-radius:8px;box-shadow:0 8px 20px rgb(5 20 80/.2)"><i style="left:3%;top:49%;width:94%;height:25%"></i></span></span></span></button><p><b>Right-click the blue parachute and choose Settings.</b> The parachute sits on the right side of your screen.</p></li>
-<li><button class="shot" type="button" aria-label="Enlarge picture: Paste your key into the Key box."><span class="fit"><span style="width:97%"><img src="pics/key1.jpg" width="1200" height="760" loading="lazy" alt="Settings, AI key part"><i style="left:19.92%;top:34.08%;width:76.67%;height:12.1%"></i></span></span></button><p><b>Paste your key into the Key box.</b> It shows as dots. Leave Server and the two Model boxes as they are.</p></li>
-<li><button class="shot" type="button" aria-label="Enlarge picture: Click Test the AI."><span class="fit"><span style="width:97%"><img src="pics/key2.jpg" width="1200" height="760" loading="lazy" alt="Settings with a key pasted in"><i style="left:3.42%;top:86.18%;width:18.0%;height:11.58%"></i></span></span></button><p><b>Click Test the AI.</b> Wait for “It works, and it’s saved.”</p></li>
+<li><button class="shot" type="button" aria-label="Enlarge picture: In the same window, tick Listen for “Dive”."><span class="fit"><span style="width:100%"><img src="pics/voice.jpg" width="800" height="307" loading="lazy" alt="Settings, Voice part"><i style="left:1.75%;top:52.09%;width:94.75%;height:22.17%"></i></span></span></button><p><b>In the same window, tick Listen for “Dive”.</b> </p></li>
+<li><button class="shot" type="button" aria-label="Enlarge picture: Scroll down and click Save."><span class="fit"><span style="width:100%"><img src="pics/save.jpg" width="680" height="195" loading="lazy" alt="Settings, Save button"><i style="left:73.08%;top:37.98%;width:20.89%;height:45.12%"></i></span></span></button><p><b>Scroll down and click Save.</b> </p></li>
 </ol>
 <div class="move"><button type="button" data-go="-1">Previous</button><span>Swipe for the next picture</span><button type="button" data-go="1">Next</button></div>
-  <label class="done"><input type="checkbox" id="lap-3"> I finished step 3</label>
-</div></section>
-
-<section id="step-4"><div class="in">
-  <div class="head">
-    <div><p class="n">Step 4</p><h2>Turn on “Dive”</h2><p>Stay in the same Settings window and scroll down to Voice.</p></div>
-    <div class="note"><p><b>Is it always recording?</b> It waits for the word “Dive” on your laptop only. Until you say it, nothing is saved or sent anywhere.</p></div>
-  </div>
-  <ol class="shots" tabindex="0" aria-label="Step 4 pictures">
-<li><button class="shot" type="button" aria-label="Enlarge picture: Tick Listen for “Dive” all the time."><span class="fit"><span style="width:100%"><img src="pics/voice.jpg" width="800" height="307" loading="lazy" alt="Settings, Voice part"><i style="left:1.75%;top:52.09%;width:94.75%;height:22.17%"></i></span></span></button><p><b>Tick Listen for “Dive” all the time.</b> Then you can start a task without touching the laptop. It is off until you tick it.</p></li>
-<li><button class="shot" type="button" aria-label="Enlarge picture: Check your language next to “I speak”."><span class="fit"><span style="width:100%"><img src="pics/voice.jpg" width="800" height="307" loading="lazy" alt="Settings, language list"><i style="left:16.12%;top:19.88%;width:83.0%;height:29.95%"></i></span></span></button><p><b>Check your language next to “I speak”.</b> English and Telugu is already chosen.</p></li>
-<li><button class="shot" type="button" aria-label="Enlarge picture: Click Save."><span class="fit"><span style="width:100%"><img src="pics/save.jpg" width="680" height="195" loading="lazy" alt="Settings, Save button"><i style="left:73.08%;top:37.98%;width:20.89%;height:45.12%"></i></span></span></button><p><b>Click Save.</b> You can also tick “Start Laptop Dive when I sign in to Windows” here.</p></li>
-</ol>
-<div class="move"><button type="button" data-go="-1">Previous</button><span>Swipe for the next picture</span><button type="button" data-go="1">Next</button></div>
-  <label class="done"><input type="checkbox" id="lap-4"> I finished step 4</label>
+  <label class="done"><input type="checkbox" id="s-3"> I finished step 3</label>
 </div></section>
 
 <section id="use"><div class="in">
-  <h2>Now give it a task</h2>
-  <div class="ways">
-    <div><img src="pics/chute_listen.png" width="480" height="480" loading="lazy" alt=""><h3>Say “Dive”</h3><p>The parachute turns red. Then say your task.</p></div>
-    <div><img src="pics/chute_idle.png" width="480" height="480" loading="lazy" alt=""><h3>Click the parachute</h3><p>Or press <kbd>Ctrl+Alt+V</kbd> and speak.</p></div>
-    <div><img src="pics/panel.png" width="1240" height="402" loading="lazy" alt="" style="max-width:100%;height:auto;margin-top:12px"><h3>Type it</h3><p>Press <kbd>Ctrl+Alt+D</kbd>, write the task and press Start.</p></div>
-    <div><img src="pics/chute_error.png" width="480" height="480" loading="lazy" alt=""><h3>Stop it</h3><p>Press <kbd>Esc</kbd>, or click the parachute.</p></div>
-  </div>
-  <h3 style="margin-top:46px">What the colours mean</h3>
-  <ul class="cols">
-    <li><img src="pics/chute_idle.png" width="480" height="480" loading="lazy" alt=""><b>Blue</b>Ready</li>
-    <li><img src="pics/chute_listen.png" width="480" height="480" loading="lazy" alt=""><b>Red</b>Listening</li>
-    <li><img src="pics/chute_act.png" width="480" height="480" loading="lazy" alt=""><b>Orange</b>Working</li>
-    <li><img src="pics/chute_done.png" width="480" height="480" loading="lazy" alt=""><b>Green</b>Done</li>
-    <li><img src="pics/chute_error.png" width="480" height="480" loading="lazy" alt=""><b>Grey</b>It didn’t work. A card says why.</li>
-  </ul>
-  <div class="try"><h3>Try these first</h3><ul><li>Open YouTube and search for Telugu songs</li><li>Volume 40</li><li>Take a screenshot</li><li>Set a timer for 5 minutes</li><li>How much battery is left?</li><li>Open Notepad and type what I say</li><li>Turn on dark mode (needs the AI key)</li></ul></div>
-  <div class="note" style="margin-top:34px;background:light-dark(#e9f3ff,#14286a)"><p><b>For WhatsApp messages,</b> link WhatsApp Web once. Open web.whatsapp.com on the laptop. On your phone, open WhatsApp, go to Linked devices and scan the code.</p></div>
-</div></section>
-
-<section id="files"><div class="in">
-  <h2>The setup file</h2>
-  <div class="filebox">
-    <div class="file"><img src="pics/chute_idle.png" width="480" height="480" loading="lazy" alt=""><div><h3>LaptopDiveSetup.exe</h3><p>Laptop Dive 0.1 for Windows laptops, 110 MB</p></div><a class="btn dark" href="https://github.com/vishnuvarre0909-lang/LaptopDive/releases/download/v0.1/LaptopDiveSetup.exe" download><svg width="24" height="24" aria-hidden="true"><use href="#down"/></svg>Download</a>
-      <div class="sum"><b>Want to check the file?</b> Its SHA-256 should be exactly this:<code id="sha">85ad57a0837e6f9cecfa64a767ddf87c7f3dff6829662d5a06349d31cd3c335a</code><button type="button" data-copy="sha">Copy</button></div></div>
+  <h2>Done! Now say “Dive”</h2>
+  <p style="font-size:19px;margin-top:12px;max-width:34em">The parachute turns red. Then say your task, in Telugu or English. Press <kbd>Esc</kbd> to stop.</p>
+  <div class="clips">
+    <figure><video src="yt.mp4" poster="yt.jpg" muted loop playsinline preload="none" width="800" height="450" aria-label="YouTube opens with results for Ramayanam"></video><figcaption>“Open YouTube and search for Ramayanam”</figcaption></figure>
+    <figure><video src="amz.mp4" poster="amz.jpg" muted loop playsinline preload="none" width="800" height="450" aria-label="Amazon opens with watches"></video><figcaption>“Open Amazon and search for watches”</figcaption></figure>
+    <figure><video src="bt.mp4" poster="bt.jpg" muted loop playsinline preload="none" width="800" height="450" aria-label="The Bluetooth switch turns on in Windows settings"></video><figcaption>“Turn on Bluetooth”</figcaption></figure>
   </div>
 </div></section>
 
 <section id="safe"><div class="in">
-  <h2>What Laptop Dive sees, and what it won’t do</h2>
-  <div class="two">
-    <div><h3>Your screen and your data</h3><ul><li>During an AI task, your words and what is in the front window go to the AI you added. Sometimes that includes a picture of the window.</li><li>On Gemini’s free plan, Google can use what you send to improve its products. Close private chats and files before you start.</li><li>Your key and settings stay in your own Windows account.</li></ul></div>
-    <div><h3>Its limits</h3><ul><li>It asks you before it sends, deletes, buys, installs or shuts down anything.</li><li>It never types passwords. You do that part yourself.</li><li>It never types commands into a terminal.</li></ul><p style="margin-top:20px"><img src="pics/ask.png" width="800" height="322" loading="lazy" alt="Laptop Dive asks: Send this message? with Stop and Send buttons" style="width:min(400px,100%);height:auto"></p></div>
-  </div>
+  <h2>Good to know</h2>
+  <ul class="know"><li>It asks you before it sends, deletes or buys anything.</li><li>It never types your passwords.</li><li>During a task, your words and your screen can go to Google’s AI. On the free plan, Google can use them to improve its products. Close private things first.</li></ul>
 </div></section>
 
 <section id="help"><div class="in">
-  <div><h2>If something doesn’t work</h2></div>
+  <div><h2>Need help?</h2></div>
   <div>
-    <details><summary>It doesn’t hear me</summary><p>In Windows, open Settings, Privacy &amp; security, Microphone. Turn on “Microphone access” and “Let desktop apps access your microphone”. Then click the parachute and try again.</p></details>
-    <details><summary>Nothing happens when I say “Dive”</summary><p>Check that Listen for “Dive” is ticked in <a href="#step-4">step 4</a> and that you clicked Save. Wait for the parachute to turn red before you say the task. You can always click the parachute instead.</p></details>
-    <details><summary>It doesn’t understand my Telugu</summary><p>Telugu needs the AI key from <a href="#step-3">step 3</a>. Without it, Laptop Dive understands English only.</p></details>
-    <details><summary>The AI test fails, or it says the key was refused</summary><p>Copy the whole key again, with no spaces, and check that Server ends in “v1beta/openai”. The free plan also has a daily limit, so if you ran many tasks, try again the next day.</p></details>
-    <details><summary>WhatsApp messages don’t send</summary><p>Link WhatsApp Web first. Then use the person’s name as it is saved in your contacts. Laptop Dive always asks you before it presses Send.</p></details>
-    <details><summary>The keyboard shortcuts do nothing</summary><p>Another app may be using the same keys. Click the small parachute near the clock instead.</p></details>
-    <details><summary>How do I update it?</summary><p>Right-click the parachute, choose Quit, then run the new setup file. Your key and settings stay.</p></details>
-    <details><summary>How do I remove it?</summary><p>Right-click the parachute and choose Quit. Press Windows + R, paste <b>%LOCALAPPDATA%\Programs</b> and delete the “Laptop Dive” folder. To delete your key and settings too, open <b>%USERPROFILE%</b> the same way and delete the “.laptopdive” folder. Then delete the desktop and Start menu shortcuts.</p></details>
-    <details><summary>Does it work on a Mac?</summary><p>No. Laptop Dive runs only on Windows laptops.</p></details>
+    <details><summary>It doesn’t hear me</summary><p>In Windows Settings, open Privacy &amp; security, then Microphone. Turn on “Let desktop apps access your microphone”. You can also click the parachute and speak.</p></details>
+    <details><summary>The key doesn’t work</summary><p>Copy the whole key again, with no spaces. The free plan has a daily limit, so you can also try again the next day.</p></details>
+    <details><summary>WhatsApp messages don’t send</summary><p>Open web.whatsapp.com on the laptop and scan the code with your phone once.</p></details>
+    <details><summary>Windows blocks it and there is no “Run anyway”</summary><p>Your laptop has Smart App Control turned on. It can block apps that aren’t signed, so Laptop Dive may not run there.</p></details>
+    <details><summary>Does it work on Mac, phone or Windows 10?</summary><p>Not on Mac or phones. Windows 10 hasn’t been tested.</p></details>
+    <details><summary>How do I remove it?</summary><p>Right-click the parachute and choose Quit. Press Windows + R, paste <b>%LOCALAPPDATA%\Programs</b> and delete the “Laptop Dive” folder. To delete your key too, open <b>%USERPROFILE%</b> the same way and delete the “.laptopdive” folder.</p></details>
   </div>
 </div></section>
 </main>
 
 <footer><div class="in">
   <div><h2>Still stuck? Comment on the reel</h2><a class="btn" href="https://www.instagram.com/vishnuu_versee/" target="_blank" rel="noopener">Follow @vishnuu_versee</a></div>
-  <ul><li><a href="https://github.com/vishnuvarre0909-lang/LaptopDive/releases/download/v0.1/LaptopDiveSetup.exe" download>Download Laptop Dive</a></li><li><a href="#step-1">Setup steps</a></li><li><a href="#top">Back to the top</a></li></ul>
-</div><div class="in"><small>Laptop Dive is made by Vishnu. Windows, WhatsApp, YouTube, Amazon, Gemini and other names belong to their owners, who aren’t connected with this app.</small></div></footer>
+  <ul><li><a href="https://github.com/vishnuvarre0909-lang/LaptopDive/releases/download/v0.1/LaptopDiveSetup.exe" download>Download Laptop Dive</a></li><li><a href="#top">Back to the top</a></li></ul>
+</div><div class="in"><small>Laptop Dive is made by Vishnu. Windows, WhatsApp, YouTube, Amazon, Google and other names belong to their owners, who aren’t connected with this app.</small></div></footer>
 <dialog id="zoom" aria-label="Enlarged picture"></dialog>
 <script>{
   const $ = (q, el = document) => [...el.querySelectorAll(q)];
@@ -457,7 +407,7 @@ kbd{font:600 .86em/1 ui-monospace,"Cascadia Mono",Consolas,monospace;border:1.5p
   const links = $('.go a'), ticks = $('.done input');
   const paint = () => ticks.forEach((t, i) => { links[i].classList.toggle('ok', t.checked); links[i].firstElementChild.textContent = t.checked ? '✓' : i + 1; links[i].setAttribute('aria-label', `Step ${i + 1}: ${links[i].lastChild.textContent}${t.checked ? ', finished' : ''}`); });
   ticks.forEach(t => { t.checked = store.get('laptopdive-' + t.id) === '1'; t.onchange = () => { store.set('laptopdive-' + t.id, t.checked ? '1' : '0'); paint(); }; }); paint();
-  const steps = [1, 2, 3, 4].map(n => document.getElementById('step-' + n));
+  const steps = [1, 2, 3].map(n => document.getElementById('step-' + n));
   const where = () => { const y = innerHeight * .4, now = steps.findIndex(s => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom > y; }); links.forEach((a, i) => i === now ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current')); };
   addEventListener('scroll', where, { passive: true }); where();
   $('.shots').forEach(row => {
@@ -477,7 +427,7 @@ kbd{font:600 .86em/1 ui-monospace,"Cascadia Mono",Consolas,monospace;border:1.5p
   const demo = document.getElementById('demo'), dive = document.getElementById('dive'), T = [[0, 'red'], [2.27, 'busy'], [4.93, 'sent']];
   const tint = () => { const c = T.filter(q => demo.currentTime >= q[0]).pop()[1]; dive.classList.remove('red', 'busy', 'sent'); dive.classList.add(c); }; demo.ontimeupdate = tint;
   const films = $('video'); if (calm) films.forEach(v => v.controls = true); else { const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .35 }); films.forEach(v => io.observe(v)); }
-  const send = document.getElementById('send'); send.onclick = async () => { const d = { title: 'Laptop Dive setup guide', url: location.href.split('#')[0] }; try { if (navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(d.url); send.textContent = 'Link copied'; setTimeout(() => send.textContent = 'Send this page to my laptop', 2400); } } catch {} };
+  const send = document.getElementById('send'); send.onclick = async () => { const d = { title: 'Laptop Dive setup guide', url: location.href.split('#')[0] }; try { if (navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(d.url); send.textContent = 'Link copied'; setTimeout(() => send.textContent = 'Send to my laptop', 2400); } } catch {} };
 }</script>
 </body>
 </html>
